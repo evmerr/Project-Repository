@@ -66,7 +66,7 @@ Locus_36      5970                        zinc finger C3H1-type containing (ZFC3
 
 Locus_37      6951                        bromodomain and WD repeat domain containing 1 (BRWD1)                    - enables protein binding
                                                                                                                    - involved in cytoskeleton organization
-                                                                                                                   - involved in regualtion of cell shape
+                                                                                                                   - involved in regulation of cell shape
                                                                                                                    - involved in regulation of transcription by RNA polymerase II
 
 Locus_38      8052                        ankyrin repeat domain 11 (ANKRD11)                                       - enables protein binding
@@ -79,4 +79,4 @@ Locus_40      9417                        REV3 like, DNA directed polymerase zet
                                                                                                                    - enables DNA-directed DNA polymerase activity
                                                                                                                    - enables nucleotide binding
                                                                                                                    - involved in double-strand break repair via homologous recombination
-                                                                                                                   - involved in error-prine translesion synthesis
+                                                                                                                   - involved in error-prone translesion synthesis
