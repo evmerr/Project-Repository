@@ -5,7 +5,7 @@ and compare it to sequences within the NCBI database to identify the species or 
 Because BLAST is a local alignment algorithm, alignments may be discontinuous only showing regions with a higher 
 degree of similarity. No challenges were encountered during this portion of the analysis. ###
 
-Table 1. Blastn Results for Group 4 Data
+Table 1. Loci Descriptions
 Locus:                   Gene name:                                                              Functions:
 Locus_31                 melanocortin 4 receptor (MC4R)                                          - enables melanocyte-stimulating hormone receptor activity
                                                                                                  - involved in adenylate cyclase-activating G protein-coupled receptor signaling pathway
