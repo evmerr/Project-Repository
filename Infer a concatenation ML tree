@@ -1,0 +1,12 @@
+### All code below is based on the code we used in Class 25 and modified with the help of an AI tool for the current analysis
+
+iqtree -p aligned/ -m MFP -B 1000 -bnni -T 5 --prefix concatenated_partitioned
+
+grep "BEST SCORE FOUND :" concatenated_partitioned.log
+
+cat concatenated_partitioned.iqtree
+
+log-likelihood of the concatenation ML tree: -224776.733
+
+Sum of gene tree log-likelihoods: -223830.490
+
