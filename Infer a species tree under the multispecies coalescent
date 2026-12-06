@@ -1,0 +1,89 @@
+### Astral analysis #### 
+### All code slightly modified from code given in Class 25 ###
+
+### make directory for astral analysis
+mkdir -p ~/fordham_bioinformatics/project_repository/group_4/astral_analysis
+
+### combine the 10 ML locus trees into a single file for the astral analysis
+cat *.mafft.fasta.treefile > ~/fordham_bioinformatics/project_repository/group_4/astral_analysis/10_ml_trees.nwk
+
+### enter the directory for the astral analysis
+cd ~/fordham_bioinformatics/project_repository/group_4/astral_analysis
+
+### run the astral analysis
+astral -i 10_ml_trees.nwk -o astral_tree.nwk 2> out.log
+
+### inspect astral analysis
+cat out.log
+
+
+### output ###
+This is ASTRAL version 5.7.8
+Gene trees are treated as unrooted
+10 trees read from 10_ml_trees.nwk
+index0
+All output trees will be *arbitrarily* rooted at Loxodonta_africana
+
+======== Running the main analysis
+Number of taxa: 10 (10 species)
+Taxa: [Loxodonta_africana, Pongo_abelii, Dasypus_novemcinctus, Myotis_brandtii, Canis_familiaris, Monodelphis_domestica, Ornithorhynchus_anatinus, Tursiops_truncatus, Tupaia_belangeri, Mus_musculus]
+Taxon occupancy: {Tupaia_belangeri=10, Loxodonta_africana=10, Pongo_abelii=10, Canis_familiaris=10, Tursiops_truncatus=10, Ornithorhynchus_anatinus=10, Mus_musculus=10, Dasypus_novemcinctus=10, Monodelphis_domestica=10, Myotis_brandtii=10}
+Number of gene trees: 10
+0 trees have missing taxa
+Calculating quartet distance matrix (for completion of X)
+Species tree distances calculated ...
+Building set of clusters (X) from gene trees 
+------------------------------
+gradient0: 73
+Number of Clusters after addition by distance: 73
+calculating extra bipartitions to be added at level 1 ...
+Adding to X using resolutions of greedy consensus ...
+Limit for sigma of degrees:300
+polytomy size limit : 3
+discarded polytomies:  []
+Threshold 0.0:
+Threshold 0.01:
+Threshold 0.02:
+Threshold 0.05:
+Threshold 0.1:
+Threshold 0.2:
+Threshold 0.3333333333333333:
+max k is :0
+Number of Clusters after addition by greedy: 73
+gradient0 in heuristiic: 73
+partitions formed in 0.048 secs
+Dynamic Programming starting after 0.048 secs
+Using tree-based weight calculation.
+Using polytree-based weight calculation.
+Polytree max score: 2100
+Polytree building time: 0.003 seconds.
+Number of quartet trees in the gene trees: 2100
+Size of largest cluster: 10
+Greedy score: 1747
+estimationFactor: 1.2020606754436176
+Sub-optimal score: 1747
+Total Number of elements weighted: 57
+Normalized score (portion of input quartet trees satisfied before correcting for multiple individuals): 0.8319047619047619
+Optimization score: 1747
+Optimal tree inferred in 0.135 secs.
+(Pongo_abelii,(Mus_musculus,(Tupaia_belangeri,((Canis_familiaris,(Myotis_brandtii,Tursiops_truncatus)),(Loxodonta_africana,(Dasypus_novemcinctus,(Monodelphis_domestica,Ornithorhynchus_anatinus)))))));
+Final quartet score is: 1747
+Final normalized quartet score is: 0.8319047619047619
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Monodelphis_domestica, Ornithorhynchus_anatinus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Dasypus_novemcinctus, Monodelphis_domestica, Ornithorhynchus_anatinus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Myotis_brandtii, Tursiops_truncatus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Myotis_brandtii, Canis_familiaris, Tursiops_truncatus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Tupaia_belangeri, Mus_musculus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Myotis_brandtii, Canis_familiaris, Tursiops_truncatus, Tupaia_belangeri, Mus_musculus}
+Extended species tree:
+(Loxodonta_africana,((Dasypus_novemcinctus,(Monodelphis_domestica,Ornithorhynchus_anatinus)1:1.299282984130261)0.71:0.21465693743689113,((Canis_familiaris,(Myotis_brandtii,Tursiops_truncatus)0.75:0.24946085963158326)1:1.299282984130261,(Tupaia_belangeri,(Mus_musculus,Pongo_abelii)0.68:0.20067069546215124)1:1.059610130864841)1:0.9188191782275137));
+Weight calculation took 0.00121553 secs
+ASTRAL finished in 0.378 secs
