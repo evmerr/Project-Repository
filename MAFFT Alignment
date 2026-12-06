@@ -1,0 +1,82 @@
+
+### Run MAFFT alignment for locus 31
+/u/erdos/students/emerhi/mafft-linux64/mafft.bat --auto locus_31.fasta > locus_31_aligned.fasta
+ 
+### Run MAFFT alignment for the rest of the loci (AI tool used to help generate this line of code based on the line used in class)
+for file in /u/erdos/students/emerhi/fordham_bioinformatics/project_repository/group_4/locus_[0-9][0-9].fasta
+do
+  /u/erdos/students/emerhi/mafft-linux64/mafft.bat --auto "$file" > "${file}.mafft.fasta"
+done
+
+### Line used to verify AI tool code used for running of MAFFT alignment
+ls -lh *.mafft.fasta
+
+### make "group_4_gene_concat" directory 
+mkdir group_4_gene_concat
+
+### copy the mafft alignments
+cp *.mafft.fasta group_4_gene_concat/
+
+### copy the msa concatenation (AI tool used to help generate this line of code as I received a "No such file or directory" error and needed to change the pipeline to copy the the msa concatenation)
+cp /u/erdos/students/emerhi/mafft_mammal_genes_msa/msa_concatenation_v2.py .
+
+### enter the group_4_gene_concat directory
+cd group_4_gene_concat
+
+### verify the directory contents
+ls
+
+### active bioinformatics python environment
+conda activate bioinformatics
+
+### concatenate sequence alignments
+python msa_concatenation_v2.py
+
+### deactive bioinformatics python environment
+conda deactivate
+
+### log out of erdos server
+exit
+
+### save the MAFFT and group_4 files to home directory
+scp -r emerhi@erdos.dsm.fordham.edu:/u/erdos/students/emerhi/mafft_mammal_genes_msa ~/
+scp -r emerhi@erdos.dsm.fordham.edu:/u/erdos/students/emerhi/fordham_bioinformatics/project_repository/group_4 ~/
+
+Locus:        Alignment length:           Gene name:                                                              Functions:                                                                                    
+Locus_31      999                         melanocortin 4 receptor (MC4R)                                           - enables melanocyte-stimulating hormone receptor activity                                    
+                                                                                                                   - involved in adenylate cyclase-activating G protein-coupled receptor signaling pathway
+                                                                                                                   - involved in regulation of metabolic process
+
+Locus_32      2001                        striatin, calmodulin binding protein 4 (STRN4)                           - enables armadillo repeat domain binding                                                    
+                                                                                                                   - enables calmodulin binding
+                                                                                                                   - enables protein phosphatase 2A binding
+                                                                                                                   - enables protein-containing complex binding
+
+Locus_33      3003                        TAO kinase 1 (TAOK1)                                                     - enables ATP binding
+                                                                                                                   - enables protein serine/threonine kinase activity
+                                                                                                                   - involved in protein phosphorylation
+                                                                                                                   - involved in regulation of cytoskeleton organization
+
+Locus_34      3969                        PH domain and leucine rich repeat protein phosphatase 1 (Phlpp1)         - enables protein serine/threonine phosphatase activity
+
+Locus_35      4992                        leucine rich repeats and IQ motif containing 1 (LRRIQ1)                  - enables protein binding
+
+Locus_36      5970                        zinc finger C3H1-type containing (ZFC3H1)                                - enables protein binding
+                                                                                                                   - involved in RNA processing
+
+Locus_37      6951                        bromodomain and WD repeat domain containing 1 (BRWD1)                    - enables protein binding
+                                                                                                                   - involved in cytoskeleton organization
+                                                                                                                   - involved in regualtion of cell shape
+                                                                                                                   - involved in regulation of transcription by RNA polymerase II
+
+Locus_38      8052                        ankyrin repeat domain 11 (ANKRD11)                                       - enables protein binding
+                                                                                                                   - involved in anatomical structure morphogenesis
+
+Locus_39      8724                        chromodomain helicase DNA binding protein 9 (CHD9)                       - enables ATP binding
+                                                                                                                   - enables protein binding
+
+Locus_40      9417                        REV3 like, DNA directed polymerase zeta catalytic subunit (REV3L)        - enables DNA binding
+                                                                                                                   - enables DNA-directed DNA polymerase activity
+                                                                                                                   - enables nucleotide binding
+                                                                                                                   - involved in double-strand break repair via homologous recombination
+                                                                                                                   - involved in error-prine translesion synthesis
