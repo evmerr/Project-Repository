@@ -1,11 +1,27 @@
-### download data using git clone 
-git clone https://github.com/josebarbamontoya/fordham_bioinformatics.git 
+### Download the data ###
+### No AI tools were used for this portion ###
 
-### enter fordham bioinformatics directory
-cd fordham_bioinformatics 
+### We used git clone for this portion. We could have also downloaded the data directly from GitHub. 
+We chose to use git clone because it was the first suggestion give by professor Barba and it was a very 
+easy command to follow. This code was executed in Terminal on Mac. No challenges were encountered when downloading
+the data. ###
+
+### connect to remote erdos server (replace with your username)
+ssh emerhi@erdos.dsm.fordham.edu
+
+### enter home directory
+cd ~
+
+### enter fordham_bioinformatics directory
+cd fordham_bioinformatics
+
+### download data using git clone (suggested by professor Barba)
+git clone https://github.com/josebarbamontoya/fordham_bioinformatics.git 
 
 ### enter directory containing only data for our group (group 4)
 cd project_repository/group_4
 
 ### view downloaded files
 ls 
+
+
