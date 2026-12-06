@@ -1,9 +1,39 @@
-### All code below is based on the code we used in Class 25 and modified with the help of an AI tool for the current analysis
+### Infer a concatenation ML tree ###
 
+### We used the iqtree -p and concatenated_partitioned commands to generate the best-fitting model for each locus
+and the log-likelihood of the concatenation ML tree. We used these commands because we are familiar with them,
+as we used them during class 25 for the lab exercise. We did not encounter challenges during this portion of 
+the analysis. All code below is based on the code we used in Class 25 and modified with the help of Gemini 
+to align with the current analysis. ###
+
+### connect to remote erdos server (replace with your username)
+ssh emerhi@erdos.dsm.fordham.edu
+
+### enter bioinformatics environment
+cd fordham_bioinformatics
+
+### enter our project repository directory
+cd project_repository/group_4
+
+### enter the group_4_gene_concat directory
+cd group_4_gene_concat
+
+### enter bioinformatics environment ###
+conda activate bioinformatics
+
+### create the aligned directory for the iqtree concatenated partitioned analysis
+mkdir aligned
+
+### copy mafft alignments to aligned directory
+cp *.mafft.fasta aligned/
+
+### iqtree concatenated partitioned analysis
 iqtree -p aligned/ -m MFP -B 1000 -bnni -T 5 --prefix concatenated_partitioned
 
+### extract the concatenated log-likelihood
 grep "BEST SCORE FOUND :" concatenated_partitioned.log
 
+### inspect concatenated partitioned analysis
 cat concatenated_partitioned.iqtree
 
 log-likelihood of the concatenation ML tree: -224776.733
