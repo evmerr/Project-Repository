@@ -64,7 +64,7 @@ exit
 scp -r emerhi@erdos.dsm.fordham.edu:/u/erdos/students/emerhi/mafft_mammal_genes_msa ~/
 scp -r emerhi@erdos.dsm.fordham.edu:/u/erdos/students/emerhi/fordham_bioinformatics/project_repository/group_4 ~/
 
-Table 3. Updated Locus Descriptions
+Table 3. Updated Loci Descriptions
 Locus:        Alignment length:           Gene name:                                                              Functions:                                                                                    
 Locus_31      999                         melanocortin 4 receptor (MC4R)                                           - enables melanocyte-stimulating hormone receptor activity                                    
                                                                                                                    - involved in adenylate cyclase-activating G protein-coupled receptor signaling pathway
