@@ -1,5 +1,10 @@
 ### Astral analysis #### 
-### All code slightly modified from code given in Class 25 ###
+### We used ASTRAL for this portion of the analysis. We used ASTRAL because we are familiar with it, as we used
+it for the lab exercise for class 25. ASTRAL is a tool for estimating an unrooted species tree given a
+set of unrooted gene trees. It is statistically consistent under the multi-speciescoalescent model, thus 
+is useful for handling incomplete lineage sorting (ILS). We used the corresponding astral command. We did not 
+encounter any challenges during this portion of the analysis. All code slightly modified from code given in 
+Class 25 with the help of Gemini. ###
 
 ### make directory for astral analysis
 mkdir -p ~/fordham_bioinformatics/project_repository/group_4/astral_analysis
