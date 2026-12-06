@@ -25,7 +25,7 @@ grep "BEST SCORE FOUND :" *.log | tee iqtree_tree_likelihoods.txt
 ### generate and print sum the log-likelihoods of the ten gene trees
 grep "BEST SCORE FOUND :" *.mafft.fasta.log | awk '{sum += $NF} END {printf "Sum of gene tree log-likelihoods: %.3f\n", sum}'
 
-Table 2. Updated Loci Description Table
+Table 2. Further Updated Loci Descriptions
 Locus:        Alignment length:      Best-Fitting model:             Log-likelihood:                   Gene name:                                                          Functions:                                                                                    
 Locus_31      999                    TPM3u+F+G4                      -4423.664                         melanocortin 4 receptor (MC4R)                                      - enables melanocyte-stimulating hormone receptor activity                                    
                                                                                                                                                                            - involved in adenylate cyclase-activating G protein-coupled receptor signaling pathway
