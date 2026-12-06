@@ -1,3 +1,25 @@
+### Align the sequences ###
+
+### We used MAFFT, a multiple sequence alignment (MSA) tool, to align the sequences. MSA tools are algorithms 
+that align three or more DNA, RNA, or protein sequences to identifyconserved regions, which may reflect shared 
+ancestry, function, or structure, and variable sites, such as SNPs and indels. Using the mafft command, one 
+can align amino acid or nucleotide sequences. We used the sample code from class 17 and modified it for our
+data. Some lines were generared using the help of Gemini. ###
+
+### connect to remote erdos server (replace with your username)
+ssh emerhi@erdos.dsm.fordham.edu
+
+### enter bioinformatics environment
+cd fordham_bioinformatics
+
+### enter our project repository directory
+cd project_repository/group_4
+
+### copy mafft to current directory
+cp -r /u/erdos/jbarba/public/mafft-7.526-linux.tgz .
+
+### uncompress mafft
+tar xfvz mafft-7.526-linux.tgz
 
 ### Run MAFFT alignment for locus 31
 /u/erdos/students/emerhi/mafft-linux64/mafft.bat --auto locus_31.fasta > locus_31_aligned.fasta
@@ -32,7 +54,7 @@ conda activate bioinformatics
 ### concatenate sequence alignments
 python msa_concatenation_v2.py
 
-### deactive bioinformatics python environment
+### deactivate bioinformatics python environment
 conda deactivate
 
 ### log out of erdos server
@@ -42,6 +64,7 @@ exit
 scp -r emerhi@erdos.dsm.fordham.edu:/u/erdos/students/emerhi/mafft_mammal_genes_msa ~/
 scp -r emerhi@erdos.dsm.fordham.edu:/u/erdos/students/emerhi/fordham_bioinformatics/project_repository/group_4 ~/
 
+Table 3. Updated Locus Descriptions
 Locus:        Alignment length:           Gene name:                                                              Functions:                                                                                    
 Locus_31      999                         melanocortin 4 receptor (MC4R)                                           - enables melanocyte-stimulating hormone receptor activity                                    
                                                                                                                    - involved in adenylate cyclase-activating G protein-coupled receptor signaling pathway
