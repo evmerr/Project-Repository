@@ -1,0 +1,41 @@
+Tool used: NCBI BLASTn
+
+Locus:                   Gene name:                                                              Functions:
+Locus_31                 melanocortin 4 receptor (MC4R)                                          - enables melanocyte-stimulating hormone receptor activity
+                                                                                                 - involved in adenylate cyclase-activating G protein-coupled receptor signaling pathway
+                                                                                                 - involved in regulation of metabolic process
+
+Locus_32                striatin, calmodulin binding protein 4 (STRN4)                           - enables armadillo repeat domain binding
+                                                                                                 - enables calmodulin binding
+                                                                                                 - enables protein phosphatase 2A binding
+                                                                                                 - enables protein-containing complex binding
+
+Locus_33                TAO kinase 1 (TAOK1)                                                     - enables ATP binding
+                                                                                                 - enables protein serine/threonine kinase activity
+                                                                                                 - involved in protein phosphorylation
+                                                                                                 - involved in regulation of cytoskeleton organization
+
+Locus_34                PH domain and leucine rich repeat protein phosphatase 1 (Phlpp1)         - enables protein serine/threonine phosphatase activity
+
+Locus_35                leucine rich repeats and IQ motif containing 1 (LRRIQ1)                  - enables protein binding
+
+Locus_36                zinc finger C3H1-type containing (ZFC3H1)                                - enables protein binding
+                                                                                                 - involved in RNA processing
+
+Locus_37                bromodomain and WD repeat domain containing 1 (BRWD1)                    - enables protein binding
+                                                                                                 - involved in cytoskeleton organization
+                                                                                                 - involved in regualtion of cell shape
+                                                                                                 - involved in regulation of transcription by RNA polymerase II
+
+Locus_38                ankyrin repeat domain 11 (ANKRD11)                                       - enables protein binding
+                                                                                                 - involved in anatomical structure morphogenesis
+
+Locus_39                chromodomain helicase DNA binding protein 9 (CHD9)                       - enables ATP binding
+                                                                                                 - enables protein binding
+
+Locus_40                REV3 like, DNA directed polymerase zeta catalytic subunit (REV3L)        - enables DNA binding
+                                                                                                 - enables DNA-directed DNA polymerase activity
+                                                                                                 - enables nucleotide binding
+                                                                                                 - involved in double-strand break repair via homologous recombination
+                                                                                                 - involved in error-prine translesion synthesis
+
