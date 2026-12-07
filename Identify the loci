@@ -1,9 +1,9 @@
 ### Tool used: NCBI BLASTn ###
 
-### We used NCBI BLASTn for this portion of the analysis. This tools enables users to search a nucleotide sequence
+### We used NCBI BLASTn for this portion of the analysis. This tool enables users to search a nucleotide sequence
 and compare it to sequences within the NCBI database to identify the species or gene associated with that sequence.
 Because BLAST is a local alignment algorithm, alignments may be discontinuous only showing regions with a higher 
-degree of similarity. No challenges were encountered during this portion of the analysis. ###
+degree of similarity. No challenges were encountered during this portion of the analysis, and no AI tools were used. ###
 
 Table 1. Loci Descriptions
 Locus:                   Gene name:                                                              Functions:
