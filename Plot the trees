@@ -1,0 +1,107 @@
+### Plot the trees ###
+
+### We used matplotlib in python to plot the trees. We chose this method because we used in this class for
+other assignments and are familiar with its capabilities. We could have also used FigTree, a plotting tool for 
+phylopgenetic trees, or R, a software mostly used for creating plots and grpahs, but we were more familiar with
+the python tool, so we used that. We modified the code we used in class 25 to align with our current parameters
+with the help of Gemini. We did not encoutner any challenges during this portion of the project. ###
+
+### connect to remote erdos server (replace with your username)
+ssh emerhi@erdos.dsm.fordham.edu
+
+### enter bioinformatics environment
+cd fordham_bioinformatics
+
+### enter our project repository directory
+cd project_repository/group_4
+
+### make tree_comparison directory
+mkdir -p ~/fordham_bioinformatics/project_repository/group_4/tree_comparison
+
+### copy iq-tree 
+cp ~/fordham_bioinformatics/project_repository/group_4/group_4_gene_concat/concatenated_partitioned.treefile ~/fordham_bioinformatics/project_repository/group_4/tree_comparison/
+
+### copy astral tree
+cp ~/fordham_bioinformatics/project_repository/group_4/astral_analysis/astral_tree.nwk ~/fordham_bioinformatics/project_repository/group_4/tree_comparison/
+
+### enter tree comparison directory
+cd ~/fordham_bioinformatics/project_repository/group_4/tree_comparison
+
+### place outgroup (Ornithorhynchus_anatinus) at the astral and iq-tree tree bases
+gotree reroot outgroup -i concatenated_partitioned.treefile Ornithorhynchus_anatinus | gotree unroot -o concatenated_partitioned_og_root.tree
+gotree reroot outgroup -i astral_tree.nwk Ornithorhynchus_anatinus | gotree unroot -o astral_tree_og_root.nwk
+
+### generate the RF and normalized RF distances between the concatenated and astral trees and save them to a file
+rf=$(gotree compare trees --rf -i concatenated_partitioned_og_root.tree -c astral_tree_og_root.nwk)
+n=$(gotree labels -i concatenated_partitioned_og_root.tree | wc -l)
+awk -v rf=$rf -v n=$n 'BEGIN {printf "RF distance: %d\nMaximum RF: %d\nNormalized RF: %.3f\n", rf, 2*(n-3), rf/(2*(n-3))}' | tee rf_distance.txt
+
+### generate the plot of the concatenated and astral trees using python
+python - << 'EOF'
+from Bio import Phylo
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+trees = [("concatenated_partitioned_og_root.tree", "ML concatenation tree (IQ-TREE)\nsupport: ultrafast bootstrap (%)"),
+         ("astral_tree_og_root.nwk", "MSC tree (ASTRAL)\nsupport: local posterior probability")]
+
+fig, axes = plt.subplots(1, 2, figsize=(14, 8))
+
+for ax, (file, title) in zip(axes, trees):
+    tree = Phylo.read(file, "newick")
+    tree.ladderize(reverse=True)
+    if "astral" in file:
+        for clade in tree.find_clades():
+            clade.branch_length = 1
+    for tip in tree.get_terminals():
+        tip.name = tip.name.replace("_", " ")
+    Phylo.draw(tree, axes=ax, do_show=False,
+               label_func=lambda c: c.name if c.is_terminal() else None,
+               branch_labels=lambda c: c.confidence if not c.is_terminal() else None)
+    ax.set_title(title, fontsize=11)
+    ax.set_ylabel("")
+    ax.set_yticks([])
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+
+axes[0].set_xlabel("substitutions per site")
+axes[1].set_xlabel("")
+axes[1].set_xticks([])
+axes[1].spines["bottom"].set_visible(False)
+
+plt.tight_layout()
+plt.savefig("tree_comparison.pdf")
+plt.savefig("tree_comparison.png", dpi=300)
+EOF
+
+### copy the gene trees to the comparison directory
+cp ~/fordham_bioinformatics/project_repository/group_4/group_4_gene_concat/*.mafft.fasta.treefile .
+
+### copy the combined gene file to the comparison directory
+cp ~/fordham_bioinformatics/project_repository/group_4/astral_analysis/10_ml_trees.nwk .
+
+### calculate the RF and normalized RF distances for the astral and concatanation trees and create a table
+n=$(gotree labels -i concatenated_partitioned_og_root.tree | wc -l) 
+max=$((2 * (n - 3)))
+
+printf "tree\tRF_concatenation\tnRF_concatenation\tRF_astral\tnRF_astral\n" > locus_tree_rf.tsv
+
+paste <(gotree compare trees --rf -i concatenated_partitioned_og_root.tree -c 10_ml_trees.nwk) \
+      <(gotree compare trees --rf -i astral_tree_og_root.nwk -c 10_ml_trees.nwk) |
+awk -v m=$max '{printf "%d\t%d\t%.3f\t%d\t%.3f\n", NR, $1, $1/m, $2, $2/m}' >> locus_tree_rf.tsv
+
+
+cat locus_tree_rf.tsv
+
+### deactivate conda environment
+conda deactivate
+
+### exit erdos server
+exit
+
+### download the data to home directory (replace with your username)
+scp -r emerhi@erdos.dsm.fordham.edu:~/fordham_bioinformatics/project_repository/group_4 ~/ 
+
+
+
