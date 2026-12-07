@@ -1,4 +1,5 @@
 ### Astral analysis #### 
+
 ### We used ASTRAL for this portion of the analysis. We used ASTRAL because we are familiar with it, as we used
 it for the lab exercise for class 25. ASTRAL is a tool for estimating an unrooted species tree given a
 set of unrooted gene trees. It is statistically consistent under the multi-speciescoalescent model, thus 
