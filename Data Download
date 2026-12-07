@@ -4,7 +4,8 @@
 ### We used git clone for this portion. We could have also downloaded the data directly from GitHub. 
 We chose to use git clone because it was the first suggestion give by professor Barba and it was a very 
 easy command to follow. This code was executed in Terminal on Mac. No challenges were encountered when downloading
-the data. ###
+the data. The downloaded files were in FASTA format and they contain nucleotide sequences of genes of various 
+species.###
 
 ### connect to remote erdos server (replace with your username)
 ssh emerhi@erdos.dsm.fordham.edu
