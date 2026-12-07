@@ -1,4 +1,5 @@
 ### Infer ML Gene Trees ###
+
 ### Gemini was used to modify sample code given for class 25's lab exercise. Terminal was used to execute this code. 
 Using each MSA from the MAFFT alignment executed in step 3, we found the the best-fitting substitution model 
 and inferred a maximum likelihood (ML) tree using iqtree. We used iqtree because we were familiar with it after
