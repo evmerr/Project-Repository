@@ -2,16 +2,16 @@
 ### See tree_comparison.png to view the ML & ASTRAL trees ###
 
 The two rooted trees are quite different. By viewing the locus_tree_rf table and the tree_comparison.png 
-located iin the repository, we can visualize the differences. The species are ordered differently in the trees, 
-but grouped somewhat similarly. Additionally, the normalized RF values, calculated below are different. The normalized
-RF ASTRAL value is 0.3429, while the the normalized RF concatenation value is 0.4144. These tools are somewhat different,
-as IQ-TREE is a fast search algorithm used to infer phylogenetic trees by maximum likelihood, and ASTRAL is a tool 
-for estimating an unrooted species tree using a set of unrooted gene trees These differences may have occured 
-due to incomplete lineage sorting (ILS), which can happen when multiple alleles of a gene persist during the lifetime of 
-an ancestral population. ASTRAL handles ILS, while IQ-TREE does not. Furthermore, trees inferred from concatenated genes 
-and consensus of gene trees may conflict due to different histories of genes and/or systematic errors. Additionally,
-the phylogenetic signal may have impacted the results, as inaccuracies or noise present in phylogenetic data can lead 
-to erroneous conclusions about evolutionary relationships.
+located in the repository, we can visualize the differences. The species are ordered differently in the trees, 
+but grouped somewhat similarly. Additionally, the normalized RF values, calculated below are different. The average normalized
+RF ASTRAL value is 0.3429, while the average normalized RF concatenation value is 0.4144. This indicates the Astral tree shows 
+less discordance. These tools are somewhat different, as IQ-TREE is a fast search algorithm used to infer phylogenetic trees by 
+maximum likelihood, and ASTRAL is a tool for estimating an unrooted species tree using a set of unrooted gene trees.
+These differences may have occured due to incomplete lineage sorting (ILS), which can happen when multiple alleles of a 
+gene persist during the lifetime of an ancestral population. ASTRAL handles ILS, while IQ-TREE does not. Furthermore, 
+trees inferred from concatenated genes and consensus of gene trees may conflict due to different histories of genes and/or 
+systematic errors. Additionally, the phylogenetic signal may have impacted the results, as inaccuracies or noise present in 
+phylogenetic data can lead to erroneous conclusions about evolutionary relationships.
 
 
 nRF astral average = ((0.857 + 0.857 + 0.143 + 0.286 + 0.143 + 0.000 + 0.286 + 0.571 + 0.143 + 0.143)/10) = 0.3429
